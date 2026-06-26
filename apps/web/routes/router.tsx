@@ -3,6 +3,7 @@ import { BlankLayout } from "@/layouts/BlankLayout"
 import { MainLayout } from "@/layouts/MainLayout"
 import { AuthLayout } from "@/layouts/AuthLayout"
 import { NotFound } from "@/components/common/NotFound"
+import { RequireAuth } from "@/components/common/RequireAuth"
 import { Login } from "@/features/auth/pages/Login"
 import { Dashboard } from "@/features/dashboard/pages/Dashboard"
 import { GoLive } from "@/features/dashboard/pages/GoLive"
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Landing /> },
       { path: "/watch", element: <WatchStream /> },
+      { path: "/watch/:roomName", element: <WatchStream /> },
       { path: "/live-now", element: <LiveNow /> },
     ],
   },
@@ -25,7 +27,11 @@ export const router = createBrowserRouter([
     children: [{ path: "/login", element: <Login /> }],
   },
   {
-    element: <BlankLayout />,
+    element: (
+      <RequireAuth>
+        <BlankLayout />
+      </RequireAuth>
+    ),
     children: [
       { path: "/dashboard", element: <Dashboard /> },
       { path: "/go-live", element: <GoLive /> },

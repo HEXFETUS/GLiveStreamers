@@ -9,7 +9,7 @@ import {
 import { useLogin } from "@/features/auth/hooks/useLogin"
 
 export function LoginForm() {
-  const { isSubmitting, submitLogin } = useLogin()
+  const { errorMessage, isSubmitting, submitLogin } = useLogin()
   const {
     register,
     handleSubmit,
@@ -50,6 +50,9 @@ export function LoginForm() {
       <Button className="w-full" type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Signing in..." : "Sign in"}
       </Button>
+      {errorMessage ? (
+        <p className="text-sm font-medium text-destructive">{errorMessage}</p>
+      ) : null}
     </form>
   )
 }

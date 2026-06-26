@@ -6,3 +6,12 @@ export async function createLiveKitToken(payload: LiveKitTokenRequest) {
 
   return data
 }
+
+export async function createViewerLiveKitToken(payload: LiveKitTokenRequest) {
+  const { data } = await api.post<LiveKitTokenResponse>(
+    "/livekit/viewer-token",
+    payload,
+  )
+
+  return data
+}

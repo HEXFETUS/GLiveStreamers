@@ -6,5 +6,10 @@ export type Stream = {
   roomName: string
   status: StreamStatus
   viewerCount: number
+  streamer?: {
+    id: string
+    name: string
+    displayName: string
+  }
   startedAt?: string
 }
