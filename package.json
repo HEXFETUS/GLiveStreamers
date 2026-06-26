@@ -1,0 +1,12 @@
+{
+  "name": "glivestreamers-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@11.2.2",
+  "scripts": {
+    "dev": "pnpm --dir apps/web dev",
+    "build": "pnpm --dir apps/web build",
+    "lint": "pnpm --dir apps/web lint",
+    "preview": "pnpm --dir apps/web preview"
+  }
+}
